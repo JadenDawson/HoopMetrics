@@ -25,6 +25,19 @@ public String getName() {
     public String getPosition() {
         return position;
     }
+public int getJerseyNumber() {
+        return jerseyNumber;
+    }
+
+    public void setJerseyNumber(int jerseyNumber) {
+        this.jerseyNumber = jerseyNumber;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%s] #%d %s (%s)", playerId, jerseyNumber, name, position);
+    }
+}
 
     public void setPosition(String position) {
         this.position = position;
