@@ -4,18 +4,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Console application for the Hooptistics basketball management system,
+ * supporting player registration, ID lookup, roster display, and game stat logging.
+ */
 public class HooptisticsApp {
     private final Map<String, Player> playerMap = new HashMap<>();
     private final List<Player> playerList = new ArrayList<>();
     private final List<GameStats> statsList = new ArrayList<>();
     private final Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Launches Hooptistics, seeds sample roster players, and starts the interactive menu loop.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         HooptisticsApp app = new HooptisticsApp();
         app.seedSampleData();
         app.runMenu();
     }
 
+    /**
+     * Populates the initial roster with sample players so the app can be tested immediately.
+     */
     private void seedSampleData() {
         Player p1 = new Player("P001", "Jordan Vance", "PG", 3);
         Player p2 = new Player("P002", "Devon Brooks", "SG", 11);
@@ -23,11 +35,20 @@ public class HooptisticsApp {
         addPlayerInternal(p2);
     }
 
+    /**
+     * Adds a {@link Player} to both the ordered roster list and the ID lookup map.
+     *
+     * @param player the player instance to store
+     */
     private void addPlayerInternal(Player player) {
         playerList.add(player);
         playerMap.put(player.getPlayerId(), player);
     }
 
+    /**
+     * Prompts the user for player details, validates that the ID is non-empty and unique,
+     * and adds the new {@link Player} to the roster.
+     */
     public void registerPlayer() {
         System.out.print("Enter Player ID: ");
         String playerId = scanner.nextLine().trim();
@@ -54,10 +75,19 @@ public class HooptisticsApp {
         System.out.println("Registered: " + newPlayer);
     }
 
+    /**
+     * Retrieves a registered player by their unique ID.
+     *
+     * @param playerId the ID to look up
+     * @return the matching {@link Player}, or {@code null} if no match exists
+     */
     public Player findPlayerById(String playerId) {
         return playerMap.get(playerId);
     }
 
+    /**
+     * Prints all players currently in the roster list, or a message if the roster is empty.
+     */
     public void displayRoster() {
         if (playerList.isEmpty()) {
             System.out.println("Roster is currently empty.");
@@ -69,6 +99,10 @@ public class HooptisticsApp {
         }
     }
 
+    /**
+     * Prompts for a registered player ID, game or opponent label, points, and rebounds,
+     * then records a new {@link GameStats} entry if the player exists.
+     */
     public void logGameStats() {
         System.out.print("Enter Player ID: ");
         String playerId = scanner.nextLine().trim();
@@ -90,6 +124,10 @@ public class HooptisticsApp {
         System.out.println("Logged stats for " + player.getName() + " -> " + entry);
     }
 
+    /**
+     * Prints all logged {@link GameStats} entries along with each player's name
+     * (or {@code "Unknown"} if the player ID is not in {@code playerMap}).
+     */
     private void viewAllStats() {
         if (statsList.isEmpty()) {
             System.out.println("No game stats logged yet.");
@@ -103,6 +141,10 @@ public class HooptisticsApp {
         }
     }
 
+    /**
+     * Runs the interactive console menu until the user selects option {@code 0} to exit,
+     * then closes the {@link Scanner}.
+     */
     private void runMenu() {
         boolean running = true;
         while (running) {
@@ -134,6 +176,9 @@ public class HooptisticsApp {
         scanner.close();
     }
 
+    /**
+     * Displays the menu options for Hooptistics in the console.
+     */
     private void printMenu() {
         System.out.println("\n=== HOOPTISTICS - MILESTONE 1 MENU ===");
         System.out.println("1. Register Player");
@@ -144,6 +189,12 @@ public class HooptisticsApp {
         System.out.println("0. Exit");
     }
 
+    /**
+     * Repeatedly prompts the user until a valid integer is entered.
+     *
+     * @param prompt the message displayed before reading input
+     * @return the parsed integer value
+     */
     private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
