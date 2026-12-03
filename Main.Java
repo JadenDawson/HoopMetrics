@@ -3,7 +3,18 @@ package org.csu.cpsc.hooptistics;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Console entry point for the Hooptistics basketball management application,
+ * providing an interactive text menu for roster, stats, tryout queue, and undo operations.
+ */
 public class Main {
+
+    /**
+     * Launches the interactive console loop and dispatches menu selections ({@code 0}–{@code 9})
+     * to {@link HooptisticsManager}.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         HooptisticsManager manager = new HooptisticsManager();
         Scanner scanner = new Scanner(System.in);
@@ -117,6 +128,9 @@ public class Main {
         scanner.close();
     }
 
+    /**
+     * Prints the available console menu options to standard output.
+     */
     private static void printMenu() {
         System.out.println("1. Register Player");
         System.out.println("2. Find Player by ID");
